@@ -53,7 +53,7 @@ TODO EN UN SOLO LUGAR
 - Todas tus eSIM y tu historial de pedidos en una lista ordenada.
 
 PAGOS SENCILLOS Y SEGUROS
-- Paga con tarjeta, Apple Pay o Google Pay, gestionado de forma segura por Stripe.
+- Paga con tarjeta, gestionado de forma segura por Stripe.
 - Los precios se muestran con claridad en euros. Sin cargos ocultos ni sorpresas de itinerancia.
 
 INICIA SESIÓN A TU MANERA
@@ -78,7 +78,7 @@ Con esta primera versión puedes:
 - Instalar al instante con código QR o con un toque.
 - Ver tu saldo de datos en vivo y recibir avisos de datos bajos y caducidad.
 - Recargar tu plan cuando quieras sin perder los datos restantes.
-- Pagar de forma segura con tarjeta, Apple Pay o Google Pay.
+- Pagar de forma segura con tarjeta.
 
 ¡Buen viaje!
 ```
@@ -116,7 +116,7 @@ TODO EN UN SOLO LUGAR
 - Todas tus eSIM y tu historial de pedidos en una lista ordenada.
 
 PAGOS SENCILLOS Y SEGUROS
-- Paga con tarjeta, Apple Pay o Google Pay, gestionado de forma segura por Stripe.
+- Paga con tarjeta o Google Pay, gestionado de forma segura por Stripe.
 - Los precios se muestran con claridad en euros. Sin cargos ocultos ni sorpresas de itinerancia.
 
 INICIA SESIÓN A TU MANERA

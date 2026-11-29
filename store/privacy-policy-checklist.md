@@ -22,7 +22,7 @@ The policy MUST mention:
 - State clearly: **we do no advertising, analytics tracking, or data selling.**
 
 ## 3. Payment data handling
-- Card / Apple Pay / Google Pay details are entered into **Stripe** and processed by
+- Card payment details (and Google Pay on Android) are entered into **Stripe** and processed by
   Stripe; eSIM.Global does **not** store card numbers.
 
 ## 4. Processors / third parties (name them and link their policies)

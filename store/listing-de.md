@@ -53,7 +53,7 @@ ALLES AN EINEM ORT
 - Alle deine eSIMs und deine Bestellhistorie in einer übersichtlichen Liste.
 
 EINFACH UND SICHER BEZAHLEN
-- Zahle per Karte, Apple Pay oder Google Pay, sicher abgewickelt über Stripe.
+- Zahle per Karte, sicher abgewickelt über Stripe.
 - Preise werden klar in Euro angezeigt. Keine versteckten Gebühren, keine Roaming-Überraschungen.
 
 MELDE DICH WIE DU WILLST AN
@@ -78,7 +78,7 @@ Mit dieser ersten Version kannst du:
 - Sofort per QR-Code oder mit einem Tipp installieren.
 - Deinen Datenstand live verfolgen und Hinweise bei wenig Daten und Ablauf erhalten.
 - Deinen Tarif jederzeit aufladen, ohne Restdaten zu verlieren.
-- Sicher per Karte, Apple Pay oder Google Pay bezahlen.
+- Sicher per Karte bezahlen.
 
 Gute Reise!
 ```
@@ -116,7 +116,7 @@ ALLES AN EINEM ORT
 - Alle deine eSIMs und deine Bestellhistorie in einer übersichtlichen Liste.
 
 EINFACH UND SICHER BEZAHLEN
-- Zahle per Karte, Apple Pay oder Google Pay, sicher abgewickelt über Stripe.
+- Zahle per Karte oder Google Pay, sicher abgewickelt über Stripe.
 - Preise werden klar in Euro angezeigt. Keine versteckten Gebühren, keine Roaming-Überraschungen.
 
 MELDE DICH WIE DU WILLST AN

@@ -116,7 +116,6 @@ export default function RootLayout() {
       <ErrorBoundary>
         <StripeProvider
           publishableKey={config.stripePublishableKey}
-          merchantIdentifier="merchant.net.esimglobal.app"
           urlScheme="esimglobal"
         >
           <AuthProvider>

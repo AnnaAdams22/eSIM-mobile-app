@@ -58,7 +58,7 @@ in your privacy policy (see `privacy-policy-checklist.md`).
 | Processor | Role | What it receives |
 |---|---|---|
 | **Supabase** | Authentication / identity | Email, password (hashed by Supabase), user id, optional name. Business data is **not** stored here. |
-| **Stripe** | Payments | Card / Apple Pay / Google Pay details (entered in Stripe's sheet), amount, currency, a customer id. Card data never reaches our servers. |
+| **Stripe** | Payments | Card payment details, and Google Pay on Android (entered in Stripe's sheet), amount, currency, a customer id. Card data never reaches our servers. |
 | **Yesim** | eSIM provisioning | The plan ordered, enough to provision the eSIM (ICCID, activation/QR data). **TO CONFIRM** exactly which identifiers Yesim receives — from the backend it is the plan/order, not the customer email. |
 | **Postmark** | Transactional email | Recipient email address and the order/eSIM details included in the receipt and auth emails. |
 | **Expo (push) + Firebase Cloud Messaging** | Push notification delivery | The device push token and the alert payload (e.g. "data running low"). Android delivery is via FCM; iOS via APNs. |

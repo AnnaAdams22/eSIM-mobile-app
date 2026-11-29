@@ -51,7 +51,7 @@ EVERYTHING IN ONE PLACE
 - Keep all your eSIMs and your order history in one tidy list.
 
 SIMPLE, SECURE PAYMENTS
-- Pay by card, Apple Pay or Google Pay, handled securely by Stripe.
+- Pay by card, handled securely by Stripe.
 - Prices are shown clearly in euros. No hidden fees, no surprise roaming charges.
 
 SIGN IN YOUR WAY
@@ -76,7 +76,7 @@ This first release lets you:
 - Install instantly by QR code or one tap.
 - Track your data balance live and get low-data and expiry alerts.
 - Top up your plan any time without losing your remaining data.
-- Pay securely with card, Apple Pay or Google Pay.
+- Pay securely by card.
 
 Safe travels!
 ```
@@ -114,7 +114,7 @@ EVERYTHING IN ONE PLACE
 - Keep all your eSIMs and your order history in one tidy list.
 
 SIMPLE, SECURE PAYMENTS
-- Pay by card, Apple Pay or Google Pay, handled securely by Stripe.
+- Pay by card or Google Pay, handled securely by Stripe.
 - Prices are shown clearly in euros. No hidden fees, no surprise roaming charges.
 
 SIGN IN YOUR WAY

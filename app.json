@@ -64,7 +64,6 @@
       [
         "@stripe/stripe-react-native",
         {
-          "merchantIdentifier": "merchant.net.esimglobal.app",
           "enableGooglePay": true
         }
       ],

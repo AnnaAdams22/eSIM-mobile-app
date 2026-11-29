@@ -34,8 +34,8 @@ while travelling, not as digital content inside the app. Under **App Store Revie
 Guideline 3.1.3(e)** (goods and services consumed outside the app), such purchases
 are made with payment methods other than In-App Purchase.
 
-Payments are therefore processed securely through **Stripe**, supporting card,
-**Apple Pay** and **Google Pay**. We believe this is the correct and compliant
+Payments are therefore processed securely through **Stripe**, supporting card payments
+(and Google Pay on Android). We believe this is the correct and compliant
 model for a connectivity/eSIM service, consistent with other travel-eSIM apps. If
 the review team has any concern here, we're happy to clarify promptly.
 
