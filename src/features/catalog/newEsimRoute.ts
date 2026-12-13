@@ -9,12 +9,15 @@
  * can't be resolved (e.g. it was delisted) it falls back to the Destinations list.
  */
 
-import { COUNTRY_PLAN_TYPE } from './catalog';
+import { COUNTRY_PLAN_TYPE, regionKeyOf } from './catalog';
 
 /** The minimal plan shape needed to resolve a destination route. */
 export interface NewEsimPlan {
   plan_type: string | null;
   countryIso2: string | null;
+  /** Vendor name / flag image — identify the region for a generic "region" plan. */
+  name?: string | null;
+  image?: string | null;
 }
 
 export type NewEsimRoute =
@@ -25,8 +28,9 @@ export function newEsimRouteForPlan(plan: NewEsimPlan | null | undefined): NewEs
   if (plan?.plan_type === COUNTRY_PLAN_TYPE && plan.countryIso2) {
     return { pathname: '/destinations/[id]', params: { id: plan.countryIso2.toUpperCase() } };
   }
-  if (plan?.plan_type && plan.plan_type !== COUNTRY_PLAN_TYPE) {
-    return { pathname: '/destinations/[id]', params: { id: plan.plan_type, type: 'region' } };
+  const regionKey = regionKeyOf(plan);
+  if (regionKey) {
+    return { pathname: '/destinations/[id]', params: { id: regionKey, type: 'region' } };
   }
   return { pathname: '/destinations' };
 }

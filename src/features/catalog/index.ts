@@ -2,6 +2,10 @@
 
 export {
   COUNTRY_PLAN_TYPE,
+  REGION_PLAN_TYPE,
+  REGION_NAMES,
+  regionKeyOf,
+  splitCountries,
   buildDestinations,
   buildRegions,
   sortPlansForDisplay,
@@ -15,6 +19,7 @@ export type {
   Region,
   CountryNameResolver,
   RegionNameResolvers,
+  RegionKeySource,
 } from './catalog';
 
 export {

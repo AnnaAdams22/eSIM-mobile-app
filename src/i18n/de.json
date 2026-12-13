@@ -93,6 +93,17 @@
     "Oceania": "Ozeanien",
     "Other": "Sonstige"
   },
+  "regionNames": {
+    "europe": "Europa",
+    "balkans": "Balkan",
+    "asia": "Asien",
+    "south_east_asia": "Südostasien",
+    "middle_east": "Naher Osten",
+    "north_america": "Nordamerika",
+    "latin_america": "Lateinamerika",
+    "cis": "GUS",
+    "global": "Weltweit"
+  },
   "checkout": {
     "title": "Kasse",
     "receipt": "Beleg gesendet an {{email}}",

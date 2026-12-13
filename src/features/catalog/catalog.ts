@@ -20,6 +20,96 @@ import { dataAmountGb } from './format';
 export const COUNTRY_PLAN_TYPE = 'country';
 
 /**
+ * The live vendor marks EVERY multi-country plan with this one generic
+ * `plan_type` (Europe, Balkans, Asia, … are all "region"), so it cannot be the
+ * grouping key on its own — see `regionKeyOf`.
+ */
+export const REGION_PLAN_TYPE = 'region';
+
+/**
+ * Canonical region keys. The vendor spells one region several ways across its
+ * image slugs and plan names (LATAM / Latin America, Global Lite / Global
+ * Package, Asia / Asia Pacific, SEA, MIDDLE, NORTH …); each maps to one key here.
+ */
+const REGION_ALIASES: Record<string, string> = {
+  europe: 'europe',
+  balkans: 'balkans',
+  asia: 'asia',
+  asia_pacific: 'asia',
+  sea: 'south_east_asia',
+  south_east_asia: 'south_east_asia',
+  southeast_asia: 'south_east_asia',
+  middle: 'middle_east',
+  middle_east: 'middle_east',
+  north: 'north_america',
+  north_america: 'north_america',
+  latam: 'latin_america',
+  latin: 'latin_america',
+  latin_america: 'latin_america',
+  cis: 'cis',
+  global: 'global',
+  global_lite: 'global',
+  global_package: 'global',
+};
+
+/** English display names for the canonical region keys (localised via `regionNames.*`). */
+export const REGION_NAMES: Record<string, string> = {
+  europe: 'Europe',
+  balkans: 'Balkans',
+  asia: 'Asia',
+  south_east_asia: 'South-East Asia',
+  middle_east: 'Middle East',
+  north_america: 'North America',
+  latin_america: 'Latin America',
+  cis: 'CIS',
+  global: 'Global',
+};
+
+function slugify(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z]+/g, '_')
+    .replace(/^_+|_+$/g, '');
+}
+
+function canonicalRegion(slug: string): string | null {
+  if (!slug) return null;
+  if (REGION_ALIASES[slug]) return REGION_ALIASES[slug];
+  const first = slug.split('_')[0];
+  return REGION_ALIASES[first] ?? slug;
+}
+
+/** The fields `regionKeyOf` reads; catalog plans and eSIM plan summaries both fit. */
+export interface RegionKeySource {
+  plan_type: string | null;
+  image?: string | null;
+  name?: string | null;
+}
+
+/**
+ * The grouping key for a regional plan ("europe", "south_east_asia", …), or null
+ * for a country/untyped plan. Order:
+ *  1. a specific `plan_type` (anything but "country"/"region") is used as-is;
+ *  2. the region slug in the vendor flag image (`…/flags/region/EUROPE.png`);
+ *  3. the leading words of the vendor name ("Europe 7 days unlim 1GB" → europe);
+ *  4. otherwise the generic "region".
+ */
+export function regionKeyOf(plan: RegionKeySource | null | undefined): string | null {
+  const type = plan?.plan_type;
+  if (!type || type === COUNTRY_PLAN_TYPE) return null;
+  if (type !== REGION_PLAN_TYPE) return type;
+
+  const imageSlug = plan.image?.match(/\/region\/([A-Za-z0-9_-]+)\.[A-Za-z]+(?:\?.*)?$/)?.[1];
+  const fromImage = imageSlug ? canonicalRegion(slugify(imageSlug)) : null;
+  if (fromImage) return fromImage;
+
+  const lead = plan.name?.match(/^[^\d_]+/)?.[0];
+  const fromName = lead ? canonicalRegion(slugify(lead)) : null;
+  return fromName ?? REGION_PLAN_TYPE;
+}
+
+/**
  * Resolves a display name for a country from its ISO2 code, given the backend's
  * English name as a fallback. Injected (rather than imported) so these transforms
  * stay pure and i18n-free: screens pass a resolver bound to the current language
@@ -45,7 +135,7 @@ export interface Destination {
 }
 
 export interface Region {
-  /** Grouping key (the `plan_type`). */
+  /** Grouping key (see `regionKeyOf`). */
   key: string;
   /** Display name derived from the key. */
   name: string;
@@ -61,7 +151,7 @@ export interface Region {
 }
 
 /** Splits the vendor's `countries_included` string into distinct country names. */
-function splitCountries(value: string | null | undefined): string[] {
+export function splitCountries(value: string | null | undefined): string[] {
   if (!value) return [];
   return value
     .split(/[,;/]/)
@@ -76,7 +166,7 @@ function countryPlans(plans: Plan[]): Plan[] {
 
 /** Non-"country" plans with a usable plan_type — the regional groups. */
 function regionPlans(plans: Plan[]): Plan[] {
-  return plans.filter((p) => !!p.plan_type && p.plan_type !== COUNTRY_PLAN_TYPE);
+  return plans.filter((p) => regionKeyOf(p) !== null);
 }
 
 /** The plan with the lowest `price_eur_cents` in a non-empty list. */
@@ -133,7 +223,7 @@ export function buildDestinations(
 }
 
 /**
- * One Region per non-country `plan_type`, with the number of distinct countries
+ * One Region per region key (see `regionKeyOf`), with the number of distinct countries
  * covered and the cheapest plan's display price. Sorted alphabetically by name.
  */
 export interface RegionNameResolvers {
@@ -150,7 +240,7 @@ export function buildRegions(plans: Plan[], resolvers: RegionNameResolvers = {})
   const groups = new Map<string, Plan[]>();
 
   for (const plan of regionPlans(plans)) {
-    const key = plan.plan_type!;
+    const key = regionKeyOf(plan)!;
     const list = groups.get(key);
     if (list) list.push(plan);
     else groups.set(key, [plan]);
@@ -171,7 +261,7 @@ export function buildRegions(plans: Plan[], resolvers: RegionNameResolvers = {})
     }
     const countries = [...countrySet].sort((a, b) => a.localeCompare(b));
     const flag = group.find((p) => p.image)?.image ?? null;
-    const humanized = humanizeKey(key);
+    const humanized = REGION_NAMES[key] ?? humanizeKey(key);
 
     regions.push({
       key,
@@ -215,9 +305,9 @@ export function plansForDestination(plans: Plan[], iso2: string): Plan[] {
   return sortPlansForDisplay(matching);
 }
 
-/** All plans for a region plan_type key, sorted for display. */
+/** All plans for a region key (see `regionKeyOf`), sorted for display. */
 export function plansForRegion(plans: Plan[], key: string): Plan[] {
-  const matching = regionPlans(plans).filter((p) => p.plan_type === key);
+  const matching = regionPlans(plans).filter((p) => regionKeyOf(p) === key);
   return sortPlansForDisplay(matching);
 }
 

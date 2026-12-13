@@ -77,6 +77,8 @@ function planSummary(
     {
       countryIso2: plan.countryIso2,
       planType: plan.plan_type,
+      planName: plan.name,
+      planImage: plan.image,
       fallbackFlag: plan.image,
       fallbackTitle: plan.countries_included?.trim() || plan.name,
     },

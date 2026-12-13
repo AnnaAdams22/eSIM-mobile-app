@@ -112,6 +112,7 @@ function MyEsimsList() {
           {
             countryIso2: item.plan?.countryIso2,
             planType: item.plan?.plan_type,
+            planName: item.plan?.name,
             fallbackTitle: item.plan?.country?.trim() || item.plan?.name || '',
           },
           { nameResolver, regionResolvers }

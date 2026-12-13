@@ -5,8 +5,9 @@
  *
  * - `lang`            — the active i18n language (also used for price/date/data formatting).
  * - `nameResolver`    — for `buildDestinations`: ISO2 → localised country name.
- * - `regionResolvers` — for `buildRegions`: localise the group name (continent-named
- *   regions via the shared `continents.*` keys) and each member country, and map
+ * - `regionResolvers` — for `buildRegions`: localise the group name (known regions
+ *   via `regionNames.<key>`, else continent-named ones via `continents.*`) and each
+ *   member country, and map
  *   member names back to ISO2 for cross-language search.
  */
 
@@ -35,14 +36,16 @@ export function useCatalogL10n(): {
       lang,
       nameResolver: countryNameResolver(lang),
       regionResolvers: {
-        // A region whose humanised name is a continent ("Europe") is translated
-        // via the shared continents keys; other region names (e.g. "Regional
-        // Asia") fall back to the humanised English until a region taxonomy exists.
-        regionName: (_key, humanized) =>
-          continentNames.has(humanized) ? t(`continents.${humanized}`) : humanized,
+        // Known regions (europe, balkans, south_east_asia, …) have their own
+        // `regionNames.*` keys; anything else that is named like a continent uses
+        // the shared continents keys, and the rest keep the English name.
+        regionName: (key, humanized) => {
+          if (i18n.exists(`regionNames.${key}`)) return t(`regionNames.${key}`);
+          return continentNames.has(humanized) ? t(`continents.${humanized}`) : humanized;
+        },
         countryName: (englishName) => localizeEnglishCountryName(englishName, lang),
         toIso2: (englishName) => iso2ForEnglishName(englishName),
       },
     };
-  }, [lang, t]);
+  }, [lang, t, i18n]);
 }

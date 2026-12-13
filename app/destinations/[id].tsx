@@ -37,6 +37,7 @@ import {
   formatPlanLabel,
   plansForDestination,
   plansForRegion,
+  splitCountries,
   useCatalogL10n,
 } from '@/features/catalog';
 import { useAuth } from '@/features/auth';
@@ -101,6 +102,17 @@ export default function DestinationDetailScreen() {
       ? chosenId
       : (detailPlans[0]?.id ?? null);
   const selectedPlan = detailPlans.find((p) => p.id === selectedId) ?? null;
+
+  // A region's plans can cover different countries (e.g. Global Lite vs Global
+  // Package), so list the countries of the SELECTED plan; fall back to the whole
+  // region's list before a plan is selected.
+  const includedCountries = useMemo(() => {
+    if (!isRegion) return [] as string[];
+    const own = splitCountries(selectedPlan?.countries_included);
+    if (own.length === 0) return meta?.countries ?? [];
+    const localise = regionResolvers.countryName ?? ((n: string) => n);
+    return [...new Set(own.map((c) => localise(c)))].sort((a, b) => a.localeCompare(b));
+  }, [isRegion, selectedPlan, meta, regionResolvers]);
 
   if (isError) {
     return (
@@ -231,13 +243,13 @@ export default function DestinationDetailScreen() {
           </View>
 
           {/* Included countries (regions only) */}
-          {isRegion && meta.countries.length > 0 ? (
+          {isRegion && includedCountries.length > 0 ? (
             <View style={{ marginTop: theme.spacing.xl }}>
               <Text variant="h2" accessibilityRole="header" style={{ marginBottom: theme.spacing.sm }}>
                 {t('productDetail.includedCountries')}
               </Text>
               <Text variant="bodySmall" color="textSecondary">
-                {meta.countries.join(' · ')}
+                {includedCountries.join(' · ')}
               </Text>
             </View>
           ) : null}

@@ -101,6 +101,17 @@
     "Oceania": "Океания",
     "Other": "Другое"
   },
+  "regionNames": {
+    "europe": "Европа",
+    "balkans": "Балканы",
+    "asia": "Азия",
+    "south_east_asia": "Юго-Восточная Азия",
+    "middle_east": "Ближний Восток",
+    "north_america": "Северная Америка",
+    "latin_america": "Латинская Америка",
+    "cis": "СНГ",
+    "global": "Весь мир"
+  },
   "checkout": {
     "title": "Оформление",
     "receipt": "Чек отправлен на {{email}}",
