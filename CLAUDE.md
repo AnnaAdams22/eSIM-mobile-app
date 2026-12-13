@@ -427,7 +427,7 @@ profile's `env` (or as EAS env vars) before building, mirroring `.env`.
 - For ANY git network command (push/pull/fetch), run it as ONE chained command
   so the right key is loaded:
   ```
-  eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519_nomiich && git push ...
+  eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519_nomiich_2026 && git push ...
   ```
   If `ssh-add` asks for a passphrase or fails, STOP and ask the owner. Never
   change SSH config or remotes, and never switch to HTTPS.
